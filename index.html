@@ -46,6 +46,12 @@
       text-decoration: none; }
     .cartao .botao-email:hover, .cartao .botao-email:focus-visible { color: var(--branco); background: var(--verde-escuro); }
     .cartao .estado-copia-email { margin-top: 10px; color: var(--verde-escuro); font-size: .9rem; }
+    .cartao .janela-contato { margin-top: 14px; padding: 14px; background: var(--fundo); border: 1px solid var(--borda); border-radius: 8px; }
+    .cartao .janelas-responsavel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cartao .janelas-responsavel .janela-contato { min-width: 0; }
+    .cartao .janela-contato h3 { margin: 0 0 6px; color: var(--verde-escuro); font-size: 1.05rem; }
+    .cartao .janela-contato p + p { margin-top: 4px; }
+    .cartao .acoes-contato { display: flex; flex-wrap: wrap; gap: 8px; }
     .cartao a:hover, .cartao a:focus-visible { color: var(--verde-escuro); }
     footer { color: var(--texto-suave); background: var(--branco); border-top: 1px solid var(--borda); }
     .rodape-conteudo { display: flex; justify-content: space-between; gap: 20px;
@@ -103,11 +109,21 @@
 
       <section class="cartao">
         <h2>Responsável</h2>
-        <p>Agrônomo e Cientista de Dados.</p>
-        <a class="botao-email" id="copiar-email" href="#email-rodape">Mande um email</a>
-        <p class="estado-copia-email" id="estado-copia-email" role="status" aria-live="polite"></p>
-        <div class="badge-base LI-profile-badge" data-locale="pt_BR" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="andre-coutinho-bueno" data-version="v1"><a class="badge-base__link LI-simple-link" href="https://br.linkedin.com/in/andre-coutinho-bueno?trk=profile-badge">Linkedin</a></div>
-        <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
+        <div class="janelas-responsavel">
+          <div class="janela-contato">
+            <h3>Arquiteto conceitual</h3>
+            <p>André Coutinho Bueno</p>
+            <p>Agrônomo e cientista de dados</p>
+          </div>
+          <div class="janela-contato">
+            <h3>Contato</h3>
+            <div class="acoes-contato">
+              <a class="botao-email" id="copiar-email" href="#email-rodape">Mande um e-mail</a>
+              <a class="botao-email" href="https://br.linkedin.com/in/andre-coutinho-bueno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p class="estado-copia-email" id="estado-copia-email" role="status" aria-live="polite"></p>
+          </div>
+        </div>
       </section>
     </div>
   </main>
