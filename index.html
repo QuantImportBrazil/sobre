@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sobre a QuantImport e seus canais de contato.">
-  <meta name="theme-color" content="#146b45">
+  <meta name="theme-color" content="#036C82">
   <title>Sobre | QuantImport</title>
+  <link rel="stylesheet" href="/sobre/assets/css/quantimport-paleta.css">
   <style>
     :root {
-      --verde: #146b45; --verde-escuro: #0d4931; --dourado: #c8a52b;
-      --texto: #20262d; --texto-suave: #667085; --borda: #e3e8e5;
-      --fundo: #f4f7f5; --branco: #ffffff; --largura: 1180px;
+      --verde: var(--qi-azul-profundo); --verde-escuro: var(--qi-azul-profundo); --dourado: var(--qi-dourado);
+      --texto: var(--qi-texto); --texto-suave: var(--qi-texto); --borda: var(--qi-borda);
+      --fundo: var(--qi-fundo); --branco: var(--qi-superficie); --largura: 1180px;
     }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--texto); background: var(--fundo);
       font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
     a { color: inherit; }
-    .topo { color: var(--branco); background: linear-gradient(110deg, var(--verde-escuro), var(--verde));
+    .topo { color: var(--branco); background: var(--qi-cabecalho);
       border-bottom: 4px solid var(--dourado); }
     .topo-conteudo, main, .rodape-conteudo { width: min(var(--largura), calc(100% - 48px)); margin-inline: auto; }
     .topo-conteudo { padding: 22px 0 28px; }
@@ -28,7 +29,7 @@
     .navegacao a { color: var(--branco); text-underline-offset: 4px; }
     .identificacao { margin-top: 28px; }
     .identificacao h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; }
-    .identificacao p { margin: 10px 0 0; color: #e6f2eb; }
+    .identificacao p { margin: 10px 0 0; color: var(--qi-marfim); }
     main { padding: 26px 0 48px; }
     .conteudo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .cartao { padding: 24px; background: var(--branco); border: 1px solid var(--borda);
@@ -40,10 +41,11 @@
     .cartao a { color: var(--verde); font-weight: 700; text-underline-offset: 4px;
       overflow-wrap: anywhere; }
     .cartao .link-discreto { display: inline-block; margin-top: 10px; font-size: .9rem; font-weight: 400; }
-    .cartao .botao-agendamento { display: inline-flex; align-items: center; margin-top: 14px; padding: 7px 10px;
+    .cartao .botao-email { display: inline-flex; align-items: center; margin-top: 14px; padding: 7px 10px;
       color: var(--verde-escuro); border: 1px solid var(--borda); border-radius: 6px; font-size: .9rem; font-weight: 700;
       text-decoration: none; }
-    .cartao .botao-agendamento:hover, .cartao .botao-agendamento:focus-visible { color: var(--branco); background: var(--verde-escuro); }
+    .cartao .botao-email:hover, .cartao .botao-email:focus-visible { color: var(--branco); background: var(--verde-escuro); }
+    .cartao .estado-copia-email { margin-top: 10px; color: var(--verde-escuro); font-size: .9rem; }
     .cartao a:hover, .cartao a:focus-visible { color: var(--verde-escuro); }
     footer { color: var(--texto-suave); background: var(--branco); border-top: 1px solid var(--borda); }
     .rodape-conteudo { display: flex; justify-content: space-between; gap: 20px;
@@ -61,6 +63,9 @@
       .marca-linha, .rodape-conteudo { align-items: flex-start; flex-direction: column; }
       .navegacao { justify-content: flex-start; }
     }
+    /* Marca oficial horizontal */
+    .marca { background: var(--qi-branco); padding: 5px 9px; border-radius: 4px; }
+    .marca img { width: 190px; height: auto; max-width: 100%; border-radius: 0; }
   </style>
 </head>
 <body>
@@ -68,8 +73,8 @@
     <div class="topo-conteudo">
       <div class="marca-linha">
         <a class="marca" href="https://quantimportbrazil.github.io/">
-          <img src="https://quantimportbrazil.github.io/quantimport-assets/assets/brand/logo.png" alt="Logotipo QuantImport">
-          <span>QuantImport</span>
+          <img src="/pages/assets/quantimport_logo_nome_ao_lado.svg" alt="Logotipo QuantImport">
+
         </a>
         <nav class="navegacao" aria-label="Navegação principal">
           <a href="/">Início</a>
@@ -99,7 +104,8 @@
       <section class="cartao">
         <h2>Responsável</h2>
         <p>Agrônomo e Cientista de Dados.</p>
-        <a class="botao-agendamento" href="https://quantimport.zohobookings.com/4944428000000039045" target="_blank" rel="noopener noreferrer">Agendar uma conversa ↗</a>
+        <a class="botao-email" id="copiar-email" href="#email-rodape">Mande um email</a>
+        <p class="estado-copia-email" id="estado-copia-email" role="status" aria-live="polite"></p>
         <div class="badge-base LI-profile-badge" data-locale="pt_BR" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="andre-coutinho-bueno" data-version="v1"><a class="badge-base__link LI-simple-link" href="https://br.linkedin.com/in/andre-coutinho-bueno?trk=profile-badge">Linkedin</a></div>
         <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
       </section>
@@ -108,13 +114,52 @@
 
   <footer>
     <div class="rodape-conteudo">
-      <p>QuantImport · <a href="mailto:andre.bueno@quantimport.com.br">andre.bueno@quantimport.com.br</a> · Rio de Janeiro, Brasil · <a href="https://quantimportbrazil.github.io/sobre/privacidade.html">Política de Privacidade</a></p>
+      <p>QuantImport · <a id="email-rodape" href="mailto:andre.bueno@quantimport.com.br">andre.bueno@quantimport.com.br</a> · Rio de Janeiro, Brasil · <a href="https://quantimportbrazil.github.io/sobre/privacidade.html">Política de Privacidade</a></p>
     </div>
   </footer>
   <div class="consentimento" id="consentimento" role="dialog" aria-label="Consentimento de cookies" hidden>
     <p>Usamos ferramentas de análise para melhorar o site. Você pode aceitar ou recusar.</p>
     <div class="consentimento-acoes"><button type="button" data-consent="aceito">Aceitar análise</button><button class="recusar" type="button" data-consent="recusado">Recusar</button><a href="privacidade.html">Política de Privacidade</a></div>
   </div>
+  <script>
+    (function () {
+      var link = document.getElementById('copiar-email');
+      var emailRodape = document.getElementById('email-rodape');
+      var estado = document.getElementById('estado-copia-email');
+      link.addEventListener('click', async function (evento) {
+        evento.preventDefault();
+        var email = emailRodape.href.replace(/^mailto:/i, '');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(email);
+              estado.textContent = 'Email copiado: ' + email;
+              return;
+            } catch (erro) {
+              // Alguns navegadores oferecem a API, mas bloqueiam seu uso.
+            }
+          }
+          var campo = document.createElement('textarea');
+          campo.value = email;
+          campo.setAttribute('readonly', '');
+          campo.style.position = 'fixed';
+          campo.style.left = '-9999px';
+          document.body.appendChild(campo);
+          campo.select();
+          var copiado;
+          try {
+            copiado = document.execCommand('copy');
+          } finally {
+            campo.remove();
+          }
+          if (!copiado) throw new Error('Cópia indisponível');
+          estado.textContent = 'Email copiado: ' + email;
+        } catch (erro) {
+          estado.textContent = 'Não foi possível copiar. Selecione o email no rodapé.';
+        }
+      });
+    }());
+  </script>
   <script>
     (function () {
       var chave = 'quantimport-consentimento-analise';
