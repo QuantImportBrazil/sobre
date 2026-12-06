@@ -1,0 +1,4 @@
+# Arquivos locais do Jupyter e Python
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
